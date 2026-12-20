@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuity for Jira — Release decisions with a history</title>
+<meta name="description" content="Keep a release decision, its Jira conditions and the work it blocks together. See what changes before you revisit the call.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/mark.svg">
+<header><a class="brand" href="/"><img src="/mark.svg" width="34" height="34" alt="">Continuity</a><nav><a href="#tour">How it works</a><a href="/support/">Support</a></nav><a class="btn" href="#install">Install in Jira ↗</a></header>
+<main><section class="hero"><div><small>FOR JIRA &nbsp; / &nbsp; BUILT ON FORGE</small>
+<h1>Remember why.<br><em>Know when to revisit.</em></h1>
+<p>Keep the reason for a release decision next to the Jira issues that could change it. See who’s blocked before you make the next call.</p>
+<a class="btn" href="#tour">Explore the demo</a> </div>
+<div class="diagram"><svg viewBox="0 0 460 400" aria-hidden="true"><path d="M110 78V185Q110 205 130 205H340V350" stroke="#487ef3" fill="none" stroke-width="3" stroke-dasharray="6 5"/></svg>
+<div class="card"><small>DECISION &nbsp; / &nbsp; KAN-1</small><b>Keep the pilot at 5% of traffic</b><span>Waiting for review conditions</span></div>
+<div class="card mid"><small>CONDITION &nbsp; / &nbsp; KAN-2</small><b>Validate peak traffic capacity</b><span>To Do · 0 of 1 met</span></div>
+<div class="card last"><small>AFFECTED WORK &nbsp; / &nbsp; KAN-3</small><b>Update the launch runbook</b><span>Blocked by KAN-2</span></div></div></section>
+<section id="tour"><small>PRODUCT TOUR &nbsp; / &nbsp; SYNTHETIC JIRA PROJECT</small><h2>Can we expand the pilot?</h2>
+<div class="split"><div id="steps">
+<button aria-pressed="true" data-img="1"><b>01 &nbsp; Record the call</b>Keep traffic at 5% until infrastructure can handle peak load. KAN-2 is the evidence to watch.</button>
+<button aria-pressed="false" data-img="3"><b>02 &nbsp; Find downstream work</b>Teamwork Graph finds the blocked runbook. Continuity checks Jira access before showing the suggestion.</button>
+<button aria-pressed="false" data-img="6"><b>03 &nbsp; Save the impact</b>Accept the runbook as affected work. The original check still controls readiness.</button>
+<button aria-pressed="false" data-img="7"><b>04 &nbsp; Preview a change</b>Simulate a passing check. The team can review the decision without changing the Jira issue.</button></div>
+<a id="full" href="/1.jpg" target="_blank" rel="noopener"><img id="shot" src="/1.jpg" alt="Pilot decision waiting for infrastructure validation" width="2380" height="1440"><span>Open full screenshot ↗</span></a></div></section>
+<section id="install"><small>GET STARTED</small><h2>Try it on your Jira site.</h2><ol>
+<li><b>Install as a Jira admin</b>Open the installation link in the Devpost judge instructions. Select your Jira site and review Jira read, Teamwork Graph read and app storage permissions.</li>
+<li><b>Set up three test issues</b>Start with a release decision, an open capacity check and a runbook. Link the capacity check to the runbook using Jira’s “blocks” relationship.</li>
+<li><b>Open Apps → Continuity</b>Create a decision on the release issue. Add the check as a condition, save, then choose Find Jira blockers. Accept the runbook and reload.</li></ol>
+<p>Each installation starts empty. Continuity stores decisions in Forge and leaves Jira issues unchanged.</p>
+<a class="btn" href="/support/">Get installation help ↗</a></section></main>
+<footer><a href="/">Continuity for Jira</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></footer>
+<script src="/tour.js"></script></html>
