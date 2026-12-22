@@ -1,28 +1,61 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Continuity for Jira — Release decisions with a history</title>
-<meta name="description" content="Keep a release decision, its Jira conditions and the work it blocks together. See what changes before you revisit the call.">
-<link rel="stylesheet" href="/style.css"><link rel="icon" href="/mark.svg">
-<header><a class="brand" href="/"><img src="/mark.svg" width="34" height="34" alt="">Continuity</a><nav><a href="#tour">How it works</a><a href="/support/">Support</a></nav><a class="btn" href="#install">Install in Jira ↗</a></header>
-<main><section class="hero"><div><small>FOR JIRA &nbsp; / &nbsp; BUILT ON FORGE</small>
-<h1>Remember why.<br><em>Know when to revisit.</em></h1>
-<p>Keep the reason for a release decision next to the Jira issues that could change it. See who’s blocked before you make the next call.</p>
-<a class="btn" href="#tour">Explore the demo</a> </div>
-<div class="diagram"><svg viewBox="0 0 460 400" aria-hidden="true"><path d="M110 78V185Q110 205 130 205H340V350" stroke="#487ef3" fill="none" stroke-width="3" stroke-dasharray="6 5"/></svg>
-<div class="card"><small>DECISION &nbsp; / &nbsp; KAN-1</small><b>Keep the pilot at 5% of traffic</b><span>Waiting for review conditions</span></div>
-<div class="card mid"><small>CONDITION &nbsp; / &nbsp; KAN-2</small><b>Validate peak traffic capacity</b><span>To Do · 0 of 1 met</span></div>
-<div class="card last"><small>AFFECTED WORK &nbsp; / &nbsp; KAN-3</small><b>Update the launch runbook</b><span>Blocked by KAN-2</span></div></div></section>
-<section id="tour"><small>PRODUCT TOUR &nbsp; / &nbsp; SYNTHETIC JIRA PROJECT</small><h2>Can we expand the pilot?</h2>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuity for Jira · Plan a release around the checks that matter</title>
+<meta name="description" content="Replay a release decision, trace blocked work in Teamwork Graph and compare plans when a check slips. Try an interactive example without signing in.">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script defer src="/tour.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/mark.svg" width="34" height="34" alt="">Continuity</a>
+<nav><a href="#story">How it works</a><a href="#tour">Inside Jira</a><a href="/support/">Support</a></nav>
+<a class="btn" href="#install">Try in Jira ↗</a></header>
+<main>
+<section class="hero">
+<div>
+<small class="eyebrow"><i></i> Built on Atlassian Forge</small>
+<h1>Two checks.<br>Seven decisions.<br><em>What slips?</em></h1>
+<p>See which Jira checks unlock the most reviews. If a check slips, find a Plan B within the same effort budget.</p>
+<a class="btn" href="#install">Get started in Jira ↗</a><a class="link" href="#story">Explore the workflow ↓</a>
+</div>
+<div class="board" id="demo" data-mode="0">
+<div class="boardTop"><small>Release rehearsal</small><span>Interactive example</span></div>
+<div class="score" aria-live="polite"><strong id="score">4</strong><div>of 7 decisions<small>Ready for review</small></div>
+<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/><circle id="gauge" cx="50" cy="50" r="41" pathLength="7" stroke-dasharray="4 7"/></svg></div>
+<div class="modes" role="group" aria-label="Compare scenarios">
+<button aria-pressed="true" data-mode="0">Best pair</button><button aria-pressed="false" data-mode="1">Security slips</button><button aria-pressed="false" data-mode="2">Plan B</button>
+</div>
+<div class="checks"><span id="left">Security review</span><b>+</b><span id="right">Rollback drill</span></div>
+<svg viewBox="0 0 400 36" class="routes" preserveAspectRatio="none" aria-hidden="true"><path d="M94 0V8Q94 18 104 18H296Q306 18 306 8V0 M200 18V36"/></svg>
+<div id="outcomes" aria-label="Review readiness by decision"></div>
+<p id="explain" aria-live="polite">Both checks are needed for all four reviews. Select Security slips to see what happens.</p>
+</div>
+</section>
+<section id="story"><small>From evidence to action</small><h2>What changed since the last call?</h2>
+<div class="tiles">
+<article><small>01 / Decision Time Machine</small>
+<div class="tileArt"><div class="dots"><i></i><i></i><i></i><i></i></div><b>R3 · Keep <span>→</span> R4 · Reopened</b></div>
+<h3>Replay the decision</h3><p>Find the checkpoint where the load test reopened. Change the evidence in a preview and see which other decisions would have met their checks.</p></article>
+<article><small>02 / Teamwork Graph</small>
+<div class="tileArt"><div class="map"><b>KAN-2</b><span>→</span><div><b>KAN-3</b><b>KAN-5</b></div><span>→</span><b>KAN-6</b></div></div>
+<h3>Trace the cost of waiting</h3><p>Follow visible Blocks links through two hops. When two paths reach the same rollout, it counts once. Simulate a fix to see which paths clear.</p></article>
+<article><small>03 / Decision optimizer</small>
+<div class="tileArt"><div class="bars"><b>Most ready</b><i></i><strong>4</strong><b>Most resilient</b><i></i><strong>3</strong></div></div>
+<h3>Defend the tradeoff</h3><p>Pin a critical decision, set an effort budget and test a delay. Compare plans by total reviews and how many survive the worst single reopening.</p></article>
+</div></section>
+<section id="tour"><small>Inside Jira · Demo project</small><h2>Can we expand the pilot?</h2>
 <div class="split"><div id="steps">
-<button aria-pressed="true" data-img="1"><b>01 &nbsp; Record the call</b>Keep traffic at 5% until infrastructure can handle peak load. KAN-2 is the evidence to watch.</button>
+<button aria-pressed="true" data-img="1"><b>01 &nbsp; Record the decision</b>Keep traffic at 5% until the service can handle peak load. KAN-2 is the evidence to watch.</button>
 <button aria-pressed="false" data-img="3"><b>02 &nbsp; Find downstream work</b>Teamwork Graph finds the blocked runbook. Continuity checks Jira access before showing the suggestion.</button>
-<button aria-pressed="false" data-img="6"><b>03 &nbsp; Save the impact</b>Accept the runbook as affected work. The original check still controls readiness.</button>
-<button aria-pressed="false" data-img="7"><b>04 &nbsp; Preview a change</b>Simulate a passing check. The team can review the decision without changing the Jira issue.</button></div>
-<a id="full" href="/1.jpg" target="_blank" rel="noopener"><img id="shot" src="/1.jpg" alt="Pilot decision waiting for infrastructure validation" width="2380" height="1440"><span>Open full screenshot ↗</span></a></div></section>
-<section id="install"><small>GET STARTED</small><h2>Try it on your Jira site.</h2><ol>
-<li><b>Install as a Jira admin</b>Open the installation link in the Devpost judge instructions. Select your Jira site and review Jira read, Teamwork Graph read and app storage permissions.</li>
-<li><b>Set up three test issues</b>Start with a release decision, an open capacity check and a runbook. Link the capacity check to the runbook using Jira’s “blocks” relationship.</li>
-<li><b>Open Apps → Continuity</b>Create a decision on the release issue. Add the check as a condition, save, then choose Find Jira blockers. Accept the runbook and reload.</li></ol>
-<p>Each installation starts empty. Continuity stores decisions in Forge and leaves Jira issues unchanged.</p>
-<a class="btn" href="/support/">Get installation help ↗</a></section></main>
-<footer><a href="/">Continuity for Jira</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></footer>
-<script src="/tour.js"></script></html>
+<button aria-pressed="false" data-img="6"><b>03 &nbsp; Preserve the impact</b>Accept the runbook as affected work. Capacity still controls the review.</button>
+<button aria-pressed="false" data-img="7"><b>04 &nbsp; Preview a change</b>Simulate a passing check to see the new readiness state. Jira stays unchanged.</button></div>
+<a id="full" href="/1.jpg" target="_blank" rel="noopener"><img id="shot" src="/1.jpg" alt="Pilot decision waiting for infrastructure validation" width="2380" height="1440" loading="lazy"><span>Open full screenshot ↗</span></a></div></section>
+<section id="install"><small>Get started</small><h2>Try it on an empty Jira site.</h2><ol>
+<li><b>Install as a Jira admin</b>Use the installation link in the Devpost judge instructions. Select your Jira site and review the requested permissions.</li>
+<li><b>Start the guided tour</b>Open Apps → Continuity in Jira. Select Start guided tour to rewind, trace a delay and recover a plan with fictional data.</li>
+<li><b>Try your own decision</b>Choose Create. Add a Jira issue as a condition. If it blocks other work, open Impact graph to see the visible paths.</li></ol>
+<p>Decisions and review history stay in Forge storage. Continuity reads Jira as the signed-in user and leaves issues and links unchanged.</p>
+<a class="btn" href="/support/">Get installation help ↗</a></section>
+</main><footer><a href="/">Continuity for Jira</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></footer>
+</body></html>
